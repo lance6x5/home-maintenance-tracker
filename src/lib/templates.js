@@ -2,8 +2,11 @@
  * Built-in task templates the user can enable with one tap.
  * Seasonal dates are reasonable defaults for a temperate northern-hemisphere
  * climate; users can edit them after adding.
+ * Each template also names the room of the house it belongs to.
  */
-export const TEMPLATES = [
+import { TEMPLATE_ROOMS } from './rooms.js';
+
+const BASE_TEMPLATES = [
   {
     templateId: 'furnace-filter',
     name: 'Replace furnace filter',
@@ -84,3 +87,5 @@ export const TEMPLATES = [
     supplies: 'Coil brush, vacuum'
   }
 ];
+
+export const TEMPLATES = BASE_TEMPLATES.map((t) => ({ ...t, room: TEMPLATE_ROOMS[t.templateId] || 'whole' }));

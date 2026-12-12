@@ -21,13 +21,18 @@ Track recurring home maintenance tasks — furnace filters, detector tests, gutt
 - **11 built-in templates** you can enable with one tap: furnace filter (90 days), smoke/CO detector test (monthly), smoke detector batteries (yearly), gutter cleaning (spring & fall), water heater flush, dryer vent cleaning, HVAC service (yearly), weatherstripping check (fall), outdoor faucet winterizing (fall), sump pump test (spring), refrigerator coils (6 months).
 - **Custom tasks** with an interval (days/weeks/months/years) or fixed yearly dates, notes, and supply info (e.g. filter size 16x25x1).
 - **Mark done** logs the completion (with optional date and note) and schedules the next due date. Undo is available.
-- **Dashboard** grouped into Overdue / Due this week / Upcoming, sorted by date, with red / amber / green states.
+- **First-run picker**: tick the jobs your home needs, room by room, and say whether you did them recently.
+- **The house ledger**: what needs doing now rings a bell (overdue, then due this week); everything else is listed under season headings ("Winter 2026–27", "Spring 2027") in date order.
+- **Rooms**: each task belongs to a room of the house, and illustrated room tabs filter the ledger.
+- **Put it off**: push a due task back a week (or 2 weeks / a month from its page) without marking it done.
+- **Print** the ledger as a tick-box checklist.
 - **Completion history** per task.
 - **Seasonal checklist** (Spring / Summer / Fall / Winter).
 - **Add to calendar**: export one task or all tasks as `.ics` files with recurrence rules (RRULE).
 - **Reminders** via browser notifications (see the honest caveats below).
 - **Backup**: JSON export/import, plus "Reset all data" with confirmation.
-- Installable **PWA** that works offline; light & dark mode; keyboard and screen-reader friendly.
+- Installable **PWA** that works offline; light mode and a warm dark mode; keyboard and screen-reader friendly.
+- Self-hosted fonts (Petrona and Hanken Grotesk, SIL OFL 1.1); see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 ## About reminders (please read)
 
@@ -91,12 +96,13 @@ To release: update `version` in `package.json`, move the Unreleased notes into a
 
 ```
 src/
-  main.jsx, App.jsx      App entry, shell and hash routing (#/, #/seasonal, #/tasks, #/task/:id, #/settings)
+  main.jsx, App.jsx      App entry, shell and hash routing (#/, #/room/:id, #/seasonal, #/tasks, #/task/:id, #/settings)
   hooks.js               Hash router + IndexedDB-backed task store (React context)
   lib/dates.js           Time-zone-safe YYYY-MM-DD date math
   lib/schedule.js        Next-due calculation, status, grouping, seasons
   lib/tasks.js           Pure task operations (create, mark done, undo, edit)
   lib/templates.js       Built-in task templates
+  lib/rooms.js           Rooms of the house and each task's room
   lib/ics.js             iCalendar export with RRULE
   lib/backup.js          JSON export/import + validation
   lib/db.js              IndexedDB wrapper (localStorage fallback)
@@ -105,6 +111,8 @@ src/
   lib/visits.js          Anonymous visit counter (Abacus), once per session
   views/, components/    UI
 public/logo.svg, icon*   Logo, favicon and PWA icons
+public/fonts/           Self-hosted WOFF2 fonts (listed in THIRD-PARTY-NOTICES.md)
+src/assets/             Vine and corner ornaments (SVG, used as CSS masks)
 public/reminder-sw.js    Service-worker handlers (periodic check, notification click)
 tests/                   Vitest unit tests
 .github/ISSUE_TEMPLATE/  Bug report and feature request issue forms
@@ -112,7 +120,7 @@ tests/                   Vitest unit tests
 
 ## Data format
 
-Exports are JSON: `{ "app": "home-maintenance-tracker", "version": 1, "exportedAt": "...", "tasks": [...] }`. Imports are validated; invalid entries are skipped, and importing replaces current data.
+Exports are JSON: `{ "app": "home-maintenance-tracker", "version": 1, "exportedAt": "...", "tasks": [...] }`. Imports are validated; invalid entries are skipped, and importing replaces current data. Since 1.5.0 a task may carry an optional `room` (`kitchen`, `bath`, `living`, `bedroom`, `utility`, `garden` or `whole`); files without it still import.
 
 ## License
 

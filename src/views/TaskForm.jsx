@@ -7,6 +7,8 @@ import { navigate, useTasks } from '../hooks.js';
 import { MONTH_NAMES, isValidISODate, today } from '../lib/dates.js';
 import { SEASONS, UNITS } from '../lib/schedule.js';
 import { useToast } from '../components/Toast.jsx';
+import { ROOMS, roomOf } from '../lib/rooms.js';
+import Icon from '../components/Icons.jsx';
 
 const blank = {
   name: '',
@@ -17,6 +19,7 @@ const blank = {
   notes: '',
   supplies: '',
   seasons: [],
+  room: 'whole',
   date: '' // "last done" for new tasks, "next due" when editing
 };
 
@@ -30,6 +33,7 @@ function fromTask(t) {
     notes: t.notes,
     supplies: t.supplies,
     seasons: t.seasons || [],
+    room: roomOf(t),
     date: t.nextDue
   };
 }
@@ -73,7 +77,7 @@ export default function TaskForm({ id }) {
       f.scheduleType === 'interval'
         ? { type: 'interval', every: Number(f.every), unit: f.unit }
         : { type: 'seasonal', dates: f.dates };
-    const data = { name: f.name.trim(), schedule, notes: f.notes, supplies: f.supplies, seasons: f.seasons };
+    const data = { name: f.name.trim(), schedule, notes: f.notes, supplies: f.supplies, seasons: f.seasons, room: f.room };
     try {
       if (existing) {
         const scheduleChanged = JSON.stringify(existing.schedule) !== JSON.stringify(schedule);
@@ -95,16 +99,30 @@ export default function TaskForm({ id }) {
   const err = (k) => errors[k] && <p className="field-error" id={`e-${k}`}>{errors[k]}</p>;
 
   return (
-    <form onSubmit={submit} noValidate className="form">
-      <h1>{existing ? 'Edit task' : 'New task'}</h1>
+    <form onSubmit={submit} noValidate className="form sheet">
+      <a className="back-link" href={existing ? `#/task/${existing.id}` : '#/'}><Icon name="back" size={18} /> {existing ? 'Back to the task' : 'Back to the ledger'}</a>
+      <h1>{existing ? 'Edit task' : 'Write a new task'}</h1>
+      <p className="page-date">{existing ? existing.name : 'It goes straight into the ledger.'}</p>
       {errors.form && <p className="alert" role="alert">{errors.form}</p>}
 
       <div className="field">
         <label htmlFor="f-name">Task name</label>
-        <input id="f-name" value={f.name} onChange={set('name')} required maxLength={200}
+        <input id="f-name" value={f.name} placeholder="e.g. Sweep the chimney" onChange={set('name')} required maxLength={200}
           aria-invalid={!!errors.name} aria-describedby={errors.name ? 'e-name' : undefined} />
         {err('name')}
       </div>
+
+      <fieldset className="field">
+        <legend>Room</legend>
+        <div className="room-picker">
+          {ROOMS.map((r) => (
+            <label key={r.id} className="room-tile">
+              <input type="radio" name="room" value={r.id} checked={f.room === r.id} onChange={set('room')} />
+              <span><Icon name={r.id} size={22} /> {r.label}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
 
       <fieldset className="field">
         <legend>Repeats</legend>
@@ -143,7 +161,7 @@ export default function TaskForm({ id }) {
             {err('dates')}
             {f.dates.length < 12 && (
               <button type="button" className="btn btn-small" onClick={() => setF({ ...f, dates: [...f.dates, { month: 10, day: 15 }] })}>
-                + Add another date
+                <Icon name="plus" size={16} /> Add another date
               </button>
             )}
           </div>
@@ -184,8 +202,8 @@ export default function TaskForm({ id }) {
       </fieldset>
 
       <div className="btn-row">
-        <button type="submit" className="btn btn-primary">{existing ? 'Save changes' : 'Add task'}</button>
-        <a className="btn" href={existing ? `#/task/${existing.id}` : '#/tasks'}>Cancel</a>
+        <button type="submit" className="btn btn-primary"><Icon name="check" size={18} /> {existing ? 'Save changes' : 'Add to the ledger'}</button>
+        <a className="btn btn-quiet" href={existing ? `#/task/${existing.id}` : '#/'}>Cancel</a>
       </div>
     </form>
   );

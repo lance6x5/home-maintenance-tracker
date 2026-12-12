@@ -13,6 +13,7 @@ import {
 } from '../lib/notify.js';
 import ConfirmButton from '../components/ConfirmButton.jsx';
 import { useToast } from '../components/Toast.jsx';
+import Icon from '../components/Icons.jsx';
 
 const PERMISSION_TEXT = {
   granted: 'Notifications are on.',
@@ -69,11 +70,16 @@ export default function Settings() {
 
   return (
     <>
-      <h1>Settings</h1>
+      <div className="page-head">
+        <div>
+          <h1>Settings</h1>
+          <p className="page-date">Reminders, calendars and keeping your ledger safe</p>
+        </div>
+      </div>
 
       <section aria-labelledby="rem-h" className="group panel">
-        <h2 id="rem-h">Reminders</h2>
-        <p role="status">{PERMISSION_TEXT[perm]}</p>
+        <h2 id="rem-h"><Icon name="bell" size={22} /> Reminders</h2>
+        <p role="status" className="status-msg">{PERMISSION_TEXT[perm]}</p>
         <div className="callout">
           <p><strong>How reminders work (honestly):</strong></p>
           <ul>
@@ -90,7 +96,7 @@ export default function Settings() {
           </ul>
         </div>
         {notificationsSupported() && perm === 'default' && !explained && (
-          <button type="button" className="btn btn-primary" onClick={() => setExplained(true)}>Turn on notifications…</button>
+          <button type="button" className="btn btn-primary" onClick={() => setExplained(true)}><Icon name="bell" size={18} /> Turn on notifications…</button>
         )}
         {explained && (
           <div className="confirm">
@@ -107,27 +113,27 @@ export default function Settings() {
       </section>
 
       <section aria-labelledby="cal-h" className="group panel">
-        <h2 id="cal-h">Calendar</h2>
+        <h2 id="cal-h"><Icon name="calendar" size={22} /> Calendar</h2>
         <p>Download every task as repeating calendar events (.ics). Import the file into Google Calendar, Apple Calendar or Outlook.</p>
         <p className="hint">Re-export after you mark tasks done or change schedules; calendars repeat from the original start date.</p>
-        <button type="button" className="btn" onClick={exportAllICS} disabled={store.tasks.length === 0}>📅 Export all to calendar</button>
+        <button type="button" className="btn" onClick={exportAllICS} disabled={store.tasks.length === 0}><Icon name="calendar" size={18} /> Download calendar file (.ics)</button>
       </section>
 
       <section aria-labelledby="bk-h" className="group panel">
-        <h2 id="bk-h">Backup &amp; restore</h2>
+        <h2 id="bk-h"><Icon name="download" size={22} /> Backup &amp; restore</h2>
         <p>Your data lives only in this browser. Export a JSON backup to keep it safe or move it to another device.</p>
         <div className="btn-row">
-          <button type="button" className="btn" onClick={exportJSON}>Export JSON</button>
-          <button type="button" className="btn" onClick={() => fileRef.current?.click()}>Import JSON…</button>
+          <button type="button" className="btn" onClick={exportJSON}><Icon name="download" size={18} /> Download a backup</button>
+          <button type="button" className="btn" onClick={() => fileRef.current?.click()}><Icon name="upload" size={18} /> Restore from a backup…</button>
           <input ref={fileRef} type="file" accept="application/json,.json" className="visually-hidden" onChange={importJSON}
             aria-label="Choose a backup file to import" tabIndex={-1} />
         </div>
-        <p className="hint">Importing replaces all current tasks.</p>
-        {importMsg && <p role="status">{importMsg}</p>}
+        <p className="hint">Backups are JSON files. Restoring one replaces every task in this browser.</p>
+        <p role="status" className="status-msg">{importMsg}</p>
       </section>
 
       <section aria-labelledby="rs-h" className="group panel danger-zone">
-        <h2 id="rs-h">Reset</h2>
+        <h2 id="rs-h"><Icon name="trash" size={22} /> Reset</h2>
         <p>Permanently delete all tasks and history from this browser.</p>
         <ConfirmButton
           label="Reset all data"

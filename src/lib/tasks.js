@@ -1,7 +1,7 @@
 /**
  * Pure task operations (no storage, no React) so they are easy to test.
  */
-import { today } from './dates.js';
+import { addDays, today } from './dates.js';
 import { computeNextDue, initialNextDue } from './schedule.js';
 import { newId, sanitizeTask } from './backup.js';
 
@@ -47,4 +47,14 @@ export function applyEdits(task, data, ref = today()) {
   const updated = sanitizeTask({ ...task, ...data, nextDue });
   if (!updated) throw new Error('Task needs a name and a valid schedule.');
   return updated;
+}
+
+/**
+ * Put a task off by `days`: counted from its due date, or from today when it
+ * is already overdue, so a postponed task is never still overdue.
+ */
+export function postpone(task, days = 7, ref = today()) {
+  const n = Math.max(1, Math.floor(Number(days) || 1));
+  const from = task.nextDue && task.nextDue > ref ? task.nextDue : ref;
+  return { ...task, nextDue: addDays(from, n) };
 }

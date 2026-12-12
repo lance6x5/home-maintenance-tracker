@@ -4,6 +4,7 @@
  */
 import { isValidISODate, today } from './dates.js';
 import { UNITS, SEASONS, initialNextDue } from './schedule.js';
+import { isRoom } from './rooms.js';
 
 export const APP_ID = 'home-maintenance-tracker';
 export const FORMAT_VERSION = 1;
@@ -55,7 +56,7 @@ export function sanitizeTask(t) {
         .sort((a, b) => (a.date < b.date ? 1 : -1))
     : [];
   const nextDue = isValidISODate(t.nextDue) ? t.nextDue : initialNextDue(schedule, history[0]?.date);
-  return {
+  const clean = {
     id: str(t.id, 100) || newId(),
     templateId: str(t.templateId, 100) || null,
     name,
@@ -67,6 +68,9 @@ export function sanitizeTask(t) {
     history,
     createdAt: isValidISODate(t.createdAt) ? t.createdAt : today()
   };
+  // Optional since 1.5.0; tasks without it fall back to their template's room.
+  if (isRoom(t.room)) clean.room = t.room;
+  return clean;
 }
 
 /** Build the export payload. */

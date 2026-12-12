@@ -7,6 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-11
+
+### Changed
+- A new look: Hearthkeep is now a house ledger in the Arts and Crafts spirit. Linen backgrounds, ledger-paper pages with leafy corner flourishes, a vine border under the header, and olive, madder red, ochre and indigo inks. Dark mode is "the hearth at evening": deep olive-brown with warm firelight accents. Headings are set in Petrona and the interface in Hanken Grotesk, both bundled with the app (nothing is loaded from the internet). The app icon and logo are recoloured to match.
+- The Dashboard is now **the house ledger**. Tasks that need doing ring a small bell under "Ringing now" (overdue first, then due this week); everything else is listed under season headings such as "Winter 2026–27" and "Spring 2027", in date order, instead of one long "Upcoming" pile of identical cards.
+- A plain-language summary at the top of the ledger ("2 tasks are overdue and 1 is due this week", or what is next up).
+- Marking a task done draws a line of ink through it before it moves to its next date (instantly with reduced motion), and the toast keeps its Undo button.
+- First run: instead of a bare "Welcome!", you tick the jobs your home needs, room by room, and say whether you did them lately. Choosing "Yes, recently" counts from today, so a new ledger no longer opens with every regular task due at once.
+- On phones the main navigation moves to a bottom tab bar within thumb reach, and ledger entries stack neatly.
+- Hand-drawn line icons replace the emoji and text symbols. Clearer labels throughout: "Download a backup" and "Restore from a backup…" in Settings, "Back to the ledger" links, and the Seasonal checklist now says plainly when you are looking back at a past season.
+- The Tasks page lists your tasks room by room, with the built-in templates collected as "The pattern book" (each one can be undone right after adding).
+
+### Added
+- **Rooms.** Every task belongs to a room of the house (Kitchen, Bathroom, Living room, Bedrooms, Utility room, Garden & exterior, Whole house), chosen with illustrated tiles on the task form. Illustrated room tabs filter the ledger. Built-in tasks you already have are placed in sensible rooms automatically; backups include the room and older backups still import.
+- **Put it off.** "Later" on a due ledger entry pushes it back a week, and a task's page offers 1 week, 2 weeks or 1 month, without logging it as done. Undo is offered each time.
+- **Print the ledger.** A Print button gives a clean checklist with a tick box per task, for the fridge door or the toolbox.
+
+### Fixed
+- Touch targets in the footer, toasts and install prompt are now at least 44 px.
+
 ## [1.4.1] - 2026-12-02
 
 ### Security
@@ -76,7 +96,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 - Nothing yet (first release).
 
-[Unreleased]: https://github.com/lance6x5/home-maintenance-tracker/compare/v1.4.1...HEAD
+[Unreleased]: https://github.com/lance6x5/home-maintenance-tracker/compare/v1.5.0...HEAD
+[1.5.0]: https://github.com/lance6x5/home-maintenance-tracker/compare/v1.4.1...v1.5.0
 [1.4.1]: https://github.com/lance6x5/home-maintenance-tracker/compare/v1.4.0...v1.4.1
 [1.4.0]: https://github.com/lance6x5/home-maintenance-tracker/compare/v1.3.1...v1.4.0
 [1.3.1]: https://github.com/lance6x5/home-maintenance-tracker/compare/v1.3.0...v1.3.1

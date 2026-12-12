@@ -155,3 +155,38 @@ export function describeSchedule(schedule) {
   const dates = [...schedule.dates].sort((a, b) => a.month - b.month || a.day - b.day);
   return `Yearly on ${dates.map((d) => formatMonthDay(d.month, d.day)).join(', ')}`;
 }
+
+/**
+ * The season heading a date falls under in the ledger, e.g.
+ * { key: 'winter-2026', label: 'Winter 2026–27', season: 'winter' }.
+ * Winter belongs to the year it starts in, so January 2027 is "Winter 2026–27".
+ */
+export function seasonHeading(date) {
+  const { y, m } = parseISODate(date);
+  const season = seasonForMonth(m);
+  const label = SEASONS.find((s) => s.id === season).label;
+  if (season === 'winter') {
+    const start = m === 12 ? y : y - 1;
+    return { key: `winter-${start}`, label: `${label} ${start}–${String(start + 1).slice(-2)}`, season };
+  }
+  return { key: `${season}-${y}`, label: `${label} ${y}`, season };
+}
+
+/**
+ * Ledger layout: everything that needs doing now (overdue, then due within
+ * SOON_DAYS) and the rest grouped under season headings in date order.
+ */
+export function ledgerSections(tasks, ref = today()) {
+  const groups = groupTasks(tasks, ref);
+  const seasons = [];
+  for (const t of groups.ok) {
+    const h = seasonHeading(t.nextDue);
+    let section = seasons[seasons.length - 1];
+    if (!section || section.key !== h.key) {
+      section = { ...h, tasks: [] };
+      seasons.push(section);
+    }
+    section.tasks.push(t);
+  }
+  return { overdue: groups.overdue, soon: groups.soon, seasons };
+}

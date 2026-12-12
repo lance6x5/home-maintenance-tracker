@@ -3,7 +3,7 @@
  */
 import { createContext, createElement, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import * as db from './lib/db.js';
-import { createTask, markDone, undoLastDone, applyEdits } from './lib/tasks.js';
+import { createTask, markDone, undoLastDone, applyEdits, postpone } from './lib/tasks.js';
 
 // ---------- Hash routing ----------
 
@@ -76,6 +76,13 @@ export function TaskProvider({ children }) {
       update: (id, data) => save(applyEdits(find(id), data)),
       markDone: (id, date, note) => save(markDone(find(id), date, note)),
       undoDone: (id) => save(undoLastDone(find(id))),
+      postpone: (id, days) => save(postpone(find(id), days)),
+      setNextDue: (id, date) => save({ ...find(id), nextDue: date }),
+      addMany: async (list, lastDone) => {
+        const created = [];
+        for (const data of list) created.push(await save(createTask(data, lastDone)));
+        return created;
+      },
       remove: async (id) => {
         commit(tasksRef.current.filter((t) => t.id !== id));
         await db.deleteTask(id);

@@ -22,8 +22,8 @@ export default defineConfig({
         name: 'Hearthkeep — Home Maintenance Tracker',
         short_name: 'Hearthkeep',
         description: 'Hearthkeep: home care, season by season. Track recurring home maintenance tasks and get reminded when they are due.',
-        theme_color: '#23395b',
-        background_color: '#ffffff',
+        theme_color: '#343e17',
+        background_color: '#ebe3cf',
         display: 'standalone',
         start_url: BASE,
         scope: BASE,
@@ -35,8 +35,8 @@ export default defineConfig({
         ]
       },
       workbox: {
-        // Cache the app shell for offline use.
-        globPatterns: ['**/*.{js,css,html,svg,png}'],
+        // Cache the app shell (including the self-hosted fonts) for offline use.
+        globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
         navigateFallback: `${BASE}index.html`,
         // Never cache the anonymous visit counter (cross-origin, always live).
         runtimeCaching: [
